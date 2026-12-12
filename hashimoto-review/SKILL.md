@@ -150,6 +150,7 @@ Start every agent-authored note, including defect comments and replies, with `N.
 The user listens to notes through text-to-speech, so every note must be short and sound natural when read aloud:
 
 - Keep a note to two to four plain sentences, at most about 60 words. Make one point per note; split a second point into its own note rather than lengthening this one.
+- Never squeeze a note to fit that limit. Write short, complete sentences, one idea each. Do not rename the subject in a clause tacked on with a comma ("its own record, a conclusion that can disagree"), stand a noun phrase in for a clause ("each row's send"), or join two thoughts with a semicolon. When the point does not fit in plain sentences, split it or move the detail to the review file.
 - Use no Markdown, backticks, bullet lists, code, file paths, line numbers, URLs, SQL, or symbols such as slashes, arrows, brackets, parentheses, underscores, percent signs, or comparison signs. The anchor already shows the code; the note explains it.
 - Name things the way an engineer would say them, such as "the answer handler" or "the per-player view", not `chats_answer_question` or `state_for_viewer`. Spell out versions and units that speech engines misread: "version three point two", "300 megabytes".
 - Give the behavior, its condition, and why it matters. Leave out evidence trails, test names, query text, and exact counts unless the number itself is the point.
