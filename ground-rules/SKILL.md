@@ -34,6 +34,10 @@ Send this:
 - When the user asks a question while you work, stop and answer it as your reply. Never bury the answer between tool calls and carry on.
 - Finish only the work the question does not touch. Commit, push, or install nothing it is about until the user has decided.
 
+## Never host anything on claude.ai
+
+- Never publish, create or host anything on claude.ai (artifacts, Claude Docs, pages, any hosted link) unless the user explicitly asks for that. Write documents, fact sheets and reports as local files instead.
+
 ## Never touch production
 
 - Never connect to, inspect, or run anything on a production system, not even read-only, unless the user explicitly asks for that specific action.
