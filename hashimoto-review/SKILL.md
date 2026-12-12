@@ -95,7 +95,7 @@ Before applying notes to an existing Hunk session, inspect its notes. Never clea
 remove, or overwrite the user's notes. Avoid duplicating an existing note; reply
 when the new information belongs to an existing thread.
 
-Afterward, verify every applied note's number, category, prose, and code anchor:
+Afterward, verify every applied note's prose and code anchor, the number and category of every root note, and that each reply sits in the right thread:
 
 ```sh
 hunk session comment list "$id" --type all --json
@@ -143,7 +143,7 @@ Every surprise gets a note: behavior a reasonable reader would not expect from t
 
 Within these paths, prefer ownership boundaries, state transitions, policy enforcement, and failure handling over mechanically changed lines. The notes must still give a full understanding of the non-trivial system; let that, not the size of the diff, determine how many notes are needed, and do not squeeze unrelated points into one note to keep the count small.
 
-Start every agent-authored note, including defect comments and replies, with `N. Category: ` followed immediately by explanatory prose, for example `3. Bug, high severity: ` or `5. Hot path: `. The colon gives a spoken pause. Do not add a title, headline, or separate summary sentence that merely names the topic. Apply the same format in Hunk and in any notes shown directly to the user when the viewer is unavailable.
+Start every agent-authored root note, including defect comments, with `N. Category: ` followed immediately by explanatory prose, for example `3. Bug, high severity: ` or `5. Hot path: `. The colon gives a spoken pause. Do not add a title, headline, or separate summary sentence that merely names the topic. Apply the same format in Hunk and in any notes shown directly to the user when the viewer is unavailable. Replies carry no number or category; see "Reply to the user's notes".
 
 ### Write notes for listening
 
@@ -156,7 +156,27 @@ The user listens to notes through text-to-speech, so every note must be short an
 - Give the behavior, its condition, and why it matters. Leave out evidence trails, test names, query text, and exact counts unless the number itself is the point.
 - Put the detail a note cannot carry, such as queries, rollback SQL, file and line references, test names, and evidence, in the written review that accompanies the verdict, and refer to it from the note as "the review file".
 
-Use one sequence starting at 1 across the entire review, spanning files, categories, and batches. Assign numbers in the order Hunk shows the notes, by file path and then line, so `}` reads them in sequence; write each note to make sense at that position and refer back to earlier notes by number. Numbers are not severity ranks. When adding notes after the last one or resuming the same review, continue after the highest existing agent-note number. Whenever notes are removed, or a note is added or moved anywhere else, renumber all agent notes from 1 in Hunk order, and update every reference to a note number in the other notes, the saved notes file, and the written review. Hunk cannot edit a note, so remove the agent notes and apply them again with their new numbers. Never renumber or rewrite the user's notes.
+Use one sequence starting at 1 across the entire review, spanning files, categories, and batches. Assign numbers in the order Hunk shows the notes, by file path and then line, so `}` reads them in sequence; write each note to make sense at that position and refer back to earlier notes by number. Numbers are not severity ranks. When adding notes after the last one or resuming the same review, continue after the highest existing agent-note number. Whenever notes are removed, or a note is added or moved anywhere else, renumber all agent notes from 1 in Hunk order, and update every reference to a note number in the other notes, the saved notes file, and the written review. Hunk cannot edit a note, so remove the agent notes and apply them again with their new numbers. Never renumber or rewrite the user's notes. Never remove or re-add a note the user has replied to, not even to renumber, because its replies may go with it: leave the gap in the numbers and tell the user why.
+
+### Reply to the user's notes
+
+When the user replies to a note, answer in that thread:
+
+- Write one reply per thread for each round of questions, covering everything the user asked there. Merge your points into it rather than stacking several replies.
+- Make every reply self-contained. Someone who reads only the reply must understand what it is about, the answer and what to do, without the original note or the user's question. Open with a full sentence that names the subject and gives the answer, never with a bare "Yes", "Partly" or "It differs". Name another note's point instead of its number, since numbered notes can be removed.
+- When the user is right and the note was wrong, say so plainly and give the correction.
+- When the user asks what to tell someone, give the text ready to send, and keep a copy in the written review.
+- Readability comes before the word limit. A reply may run to about 120 words, in short, complete sentences. The other listening rules still apply.
+- Give a reply no number or category: it continues its thread and is not a stop on the `}` tour.
+- To replace a reply, first check for user replies beneath it. Never remove a reply the user answered; add the new reply at the end of that thread instead.
+
+For example, a reply to "Is that different from what I described?" under a note about a job record:
+
+```text
+Hard to follow: Yes, it differs. The job stores its done state as its own record, a conclusion that can disagree with the tasks. Your rule keeps only what happened, each task's run and the worker's reply, and works out whether the job is done from those.
+
+Self-contained: The design stores whether a job is done as its own record, and that record can disagree with the job's tasks. If a worker stops halfway, the record can say done while some tasks never ran. Store only what happened to each task instead, and work out whether the job is done from the tasks when it's needed.
+```
 
 Choose one primary category from this vocabulary and write it capitalized in the prefix. Use `bug` for a confirmed defect, including security or performance defects, and put its severity in the prefix, as in `Bug, medium severity:`. Use `shortcut` and `attention` whenever they apply, even when another category also fits, because those are the notes the engineer must not miss. Use `note` when no more specific category fits. Categories help navigation; they are not a checklist or a reason to add more notes.
 
