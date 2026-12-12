@@ -1,0 +1,4 @@
+interface:
+  display_name: "Readable docs"
+  short_description: "Two versions of a doc: short and visual for people, complete for agents"
+  default_prompt: "Use $readable-docs to make this doc readable at a glance, with a complete agent version behind it."
